@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>一問一答アプリ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>一問一答</h1>
+
+    <section class="controls">
+      <label>
+        教科
+        <select id="subjectSelect"></select>
+      </label>
+
+      <div class="mode-buttons">
+        <span>出題順</span>
+        <button id="orderModeBtn" class="mode active">順番</button>
+        <button id="randomModeBtn" class="mode">ランダム</button>
+      </div>
+
+      <div class="review-buttons-area">
+        <span>復習</span>
+        <div class="review-buttons">
+          <button data-review="all" class="review active">すべて <span id="countAll">0</span></button>
+          <button data-review="perfect" class="review perfect">◎ <span id="countPerfect">0</span></button>
+          <button data-review="good" class="review good">○ <span id="countGood">0</span></button>
+          <button data-review="weak" class="review weak">△ <span id="countWeak">0</span></button>
+          <button data-review="bad" class="review bad">× <span id="countBad">0</span></button>
+        </div>
+
+        <button id="resetRatingsBtn" class="reset-ratings">
+          この教科の評価をリセット
+        </button>
+      </div>
+    </section>
+
+    <section class="info">
+      <span id="unitLabel"></span>
+      <span id="countLabel"></span>
+    </section>
+
+    <section class="card">
+      <p id="question">読み込み中...</p>
+      <img id="questionImage" class="quiz-image hidden" alt="問題の図">
+
+      <button id="showAnswerBtn" class="show-answer">答えを見る</button>
+
+      <div id="answerArea" class="answer-area hidden">
+        <p id="answer"></p>
+        <img id="answerImage" class="quiz-image hidden" alt="答えの図">
+
+        <div class="rating-area">
+          <p class="rating-title">自己評価</p>
+          <div class="rating-buttons">
+            <button data-rating="perfect" class="rating perfect">◎</button>
+            <button data-rating="good" class="rating good">○</button>
+            <button data-rating="weak" class="rating weak">△</button>
+            <button data-rating="bad" class="rating bad">×</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
